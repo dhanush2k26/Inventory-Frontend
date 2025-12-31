@@ -1,0 +1,42 @@
+<div>
+    <center>
+    <h1>List Products</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Details</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @products.each_with_index do |product, index| %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= product['name'] %></td>
+                    <td><%= product['price'] %></td>
+                    <td><%= product['category']['name'] %></td>
+                    <td>
+                        <% if product['details'].present? %>
+                            <ul style="margin: 0; padding-left: 15px;">
+                                <% product['details'].each do |detail| %>
+                                    <li><strong><%= detail['name'] %>:</strong> <%= detail['value'] %></li>
+                                <% end %>
+                            </ul>
+                        <% else %>
+                            <em>No details</em>
+                        <% end %>
+                    </td>
+                    <td>
+                        <%= link_to 'Edit', edit_product_path(product['id']) %> |  
+                     <%= button_to 'Delete', product_path(product['id']), method: :delete, data: { turbo_confirm: 'Are you sure?' } %>
+                    </td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+    </center>
+</div>

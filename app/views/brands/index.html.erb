@@ -1,0 +1,38 @@
+<div>
+    <center>
+<h1>List Brands</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Categories</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @brands.each_with_index do |brand, index| %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= brand['name'] %></td>
+                    <td>
+                        <% if brand['categories'].present? %>
+                            <ul style="margin: 0; padding-left: 15px;">
+                                <% brand['categories'].each do |category| %>
+                                    <li><strong><%= category['name'] %></strong></li>
+                                <% end %>
+                            </ul>
+                        <% else %>
+                            <em>No categories</em>
+                        <% end %>
+                    </td>
+                    <td>
+                        <%= link_to 'Edit', edit_brand_path(brand['id']) %> |  
+                        <%= button_to 'Delete', brand_path(brand['id']), method: :delete, data: { turbo_confirm: 'Are you sure?' } %>
+                    </td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+    </center>
+</div>

@@ -1,0 +1,114 @@
+<% if product && product.id %>
+  <%= form_with(url: product_path(product.id), method: :patch, local: true) do |form| %>
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name, value: product.name %>
+    </div>
+    <div>
+      <%= form.label :price %>
+      <%= form.number_field :price, value: product.price %>
+    </div>
+    <div>
+      <%= form.label :category, 'Category' %>
+      <%= form.collection_select :category, categories, :id, :name, {prompt: 'Select Category', selected:  product["category"]["id"]} %>
+    </div>
+    
+    <div id="product-details">
+      <h3>Product Details</h3>
+      <div id="details-container">
+        <% if product.respond_to?(:details) && product.details.present? %>
+          <% product.details.each do |detail| %>
+            <div class="detail-row">
+              <input type="hidden" name="detailID[]" value="<%= detail['id'] %>">
+              <input type="text" name="detailName[]" placeholder="Detail Name" value="<%= detail['name'] %>">
+              <input type="text" name="detailValue[]" placeholder="Detail Value" value="<%= detail['value'] %>">
+              <button type="button" class="remove-detail" onclick="this.parentElement.remove()">Remove</button>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+      <button type="button" id="add-detail" onclick="addDetailRow()">Add Detail</button>
+    </div>
+    
+    <div>
+      <%= form.submit %>
+    </div>
+  <% end %>
+<% else %>
+  <%= form_with(url: products_path, local: true) do |form| %>
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name %>
+    </div>
+    <div>
+      <%= form.label :price %>
+      <%= form.number_field :price %>
+    </div>
+    <div>
+      <%= form.label :category, 'Category' %>
+      <%= form.collection_select :category, categories, :id, :name, prompt: 'Select Category' %>
+    </div>
+    
+    <div id="product-details">
+      <h3>Product Details</h3>
+      <div id="details-container">
+      </div>
+      <button type="button" id="add-detail" onclick="addDetailRow()">Add Detail</button>
+    </div>
+    
+    <div>
+      <%= form.submit %>
+    </div>
+  <% end %>
+<% end %>
+
+<script>
+  function addDetailRow() {
+    var container = document.getElementById('details-container');
+    var row = document.createElement('div');
+    row.className = 'detail-row';
+    row.innerHTML = `
+      <input type="text" name="detailName[]" placeholder="Detail Name">
+      <input type="text" name="detailValue[]" placeholder="Detail Value">
+      <button type="button" class="remove-detail" onclick="this.parentElement.remove()">Remove</button>
+    `;
+    container.appendChild(row);
+  }
+</script>
+
+<style>
+  #product-details {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  .detail-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .detail-row input {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+  }
+  .remove-detail {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  #add-detail {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+</style>

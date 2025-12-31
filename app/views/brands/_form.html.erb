@@ -1,0 +1,22 @@
+<% if brand && brand["id"] %>
+    <% selected_category_ids = brand["categories"]&.map { |c| c["id"] } || [] %>
+    <%= form_with(url: brand_path(brand["id"]), method: :patch, local: true) do |form| %>
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name, value: brand["name"] %>
+      <%= form.label :categories %>
+      <%= form.select :categories, options_from_collection_for_select(categories, :id, :name, selected_category_ids), {prompt: 'Select Categories'}, {multiple: true} %>
+    </div>
+    <%= form.submit "Submit" %>
+    <% end %>
+<% else %>
+    <%= form_with(url: brands_path, local: true) do |form| %>
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name %>
+      <%= form.label :categories %>
+      <%= form.collection_select :categories, categories, :id, :name, {prompt: 'Select Categories'}, {multiple: true} %>
+    </div>
+    <%= form.submit "Submit" %>
+    <% end %>
+<% end %>
